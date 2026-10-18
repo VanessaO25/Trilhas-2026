@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerTeam Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <div class="logo">🎮 GamerTeam</div>
+        <span class="status">● SISTEMA ONLINE</span>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <p class="subtitulo">PAINEL DE CONTROLE</p>
+            <h1>Gerenciador de Jogadores</h1>
+            <p>Cadastre sua equipe, acompanhe o ranking e atualize as pontuações.</p>
+        </section>
+
+        <section class="estatisticas">
+            <div class="card-estatistica">
+                <span>👥</span>
+                <p>Total de jogadores</p>
+                <h2 id="totalJogadores">0</h2>
+            </div>
+
+            <div class="card-estatistica">
+                <span>🏆</span>
+                <p>Média de pontos</p>
+                <h2 id="mediaPontos">0</h2>
+            </div>
+        </section>
+
+        <section class="painel">
+            <h2>➕ Cadastrar jogador</h2>
+
+            <form id="formCadastro">
+                <div class="campo">
+                    <label for="nome">Nome do jogador</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Ex.: Fallen"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="funcao">Função no time</label>
+                    <select id="funcao" required>
+                        <option value="">Selecione uma função</option>
+                        <option value="Atirador">Atirador</option>
+                        <option value="Suporte">Suporte</option>
+                        <option value="Iniciador">Iniciador</option>
+                        <option value="Controlador">Controlador</option>
+                        <option value="Duelista">Duelista</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="pontuacao">Pontuação inicial</label>
+                    <input
+                        type="number"
+                        id="pontuacao"
+                        min="0"
+                        step="1"
+                        placeholder="Ex.: 2500"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao">
+                    Cadastrar jogador
+                </button>
+            </form>
+        </section>
+
+        <section class="painel">
+            <h2>🔎 Buscar jogador</h2>
+
+            <form id="formBusca" class="form-linha">
+                <input
+                    type="text"
+                    id="nomeBusca"
+                    placeholder="Digite o nome do jogador"
+                    required
+                >
+                <button type="submit" class="botao">Buscar</button>
+            </form>
+
+            <div id="resultadoBusca" class="resultado">
+                Pesquise um jogador para ver seus dados.
+            </div>
+        </section>
+
+        <section class="painel">
+            <h2>⚡ Atualizar pontuação</h2>
+
+            <form id="formAtualizacao">
+                <div class="campo">
+                    <label for="nomeAtualizar">Nome do jogador</label>
+                    <input
+                        type="text"
+                        id="nomeAtualizar"
+                        placeholder="Ex.: Fallen"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="pontosNovos">Pontos ganhos hoje</label>
+                    <input
+                        type="number"
+                        id="pontosNovos"
+                        min="1"
+                        step="1"
+                        placeholder="Ex.: 150"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao botao-verde">
+                    Atualizar pontos
+                </button>
+            </form>
+
+            <div id="resultadoAtualizacao" class="resultado">
+                Informe o jogador e os pontos conquistados.
+            </div>
+        </section>
+
+        <section class="painel">
+            <div class="titulo-lista">
+                <h2>🏆 Equipe cadastrada</h2>
+                <button id="botaoListar" class="botao-secundario" type="button">
+                    Atualizar lista
+                </button>
+            </div>
+
+            <div id="listaJogadores" class="lista-jogadores"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GamerTeam Manager © 2026 | Projeto de Lógica de Programação</p>
+    </footer>
+
+</body>
+</html>
